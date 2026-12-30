@@ -1,0 +1,3340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#142642" />
+  <title>2027 동계수련회 미션</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #142642;
+      --navy-deep: #0e1c31;
+      --navy-soft: #1f385d;
+      --ice: #7da9d6;
+      --ice-dark: #4f7fb0;
+      --frost: #dce9f5;
+      --frost-soft: #edf4fb;
+      --snow: #f4f7fb;
+      --card: rgba(255, 255, 255, 0.9);
+      --border: #d8e4f0;
+      --text: #1b2838;
+      --text-sub: #5a6b80;
+      --text-muted: #8a99ab;
+      --gold: #c9a45c;
+      --gold-bg: #fcf6e8;
+      --silver: #8fa0b2;
+      --silver-bg: #f1f4f8;
+      --bronze: #b58460;
+      --bronze-bg: #f9f1eb;
+      --heart: #e05263;
+      --heart-bg: #fdecef;
+      --success: #2a7b66;
+      --success-bg: #e7f4f0;
+      --danger: #c44545;
+      --danger-bg: #fcecec;
+      --shadow-sm: 0 2px 10px rgba(20, 38, 66, 0.06);
+      --shadow-md: 0 8px 24px rgba(20, 38, 66, 0.1);
+      --radius: 16px;
+      --nav-h: 66px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, #102038 0%, #1d3659 42%, #d9e7f4 100%);
+      background-attachment: fixed;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--snow);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(10, 22, 40, 0.25);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Snowfall */
+    .snow-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 10px;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(220px) translateX(18px) rotate(180deg); opacity: 0; }
+    }
+
+    @keyframes fall-tall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.65; }
+      100% { transform: translateY(520px) translateX(22px) rotate(220deg); opacity: 0; }
+    }
+
+    /* Config Warning Banner */
+    .config-banner {
+      background: #fff6e0;
+      color: #6b4e10;
+      border-bottom: 1px solid #f0d797;
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      z-index: 50;
+    }
+
+    /* Login Screen */
+    .login-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 46%, var(--snow) 46.2%, var(--snow) 100%);
+      position: relative;
+    }
+
+    .login-hero {
+      position: relative;
+      padding: 58px 24px 66px;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .login-hero .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-snowflake {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      font-size: 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .login-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .login-card {
+      position: relative;
+      z-index: 3;
+      margin: -34px 20px 0;
+      padding: 24px 20px 22px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(12px);
+    }
+
+    .award-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--frost-soft);
+      border: 1px solid var(--frost);
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .award-pill .count-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--ice-dark);
+      box-shadow: 0 0 0 3px rgba(125, 169, 214, 0.22);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 78px;
+      line-height: 1.5;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      transition: background 0.15s, transform 0.08s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--navy-soft); }
+    .btn-primary:active:not(:disabled) { transform: scale(0.99); }
+
+    .btn-secondary {
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: var(--frost-soft);
+      color: var(--navy);
+      border: 1px solid var(--frost);
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-outline {
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-danger {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .login-guide {
+      margin: 14px 0 0;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .subtle-footer {
+      margin-top: auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .admin-link-btn {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Main App Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, var(--navy-soft) 100%);
+      color: #fff;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(14, 28, 49, 0.22);
+    }
+
+    .header-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .header-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f4f7fb;
+      white-space: nowrap;
+    }
+
+    .header-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #dbe8f6;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 16px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(8px);
+      margin-bottom: 14px;
+    }
+
+    .progress-card {
+      background: linear-gradient(135deg, #ffffff 0%, #edf4fb 100%);
+      border-color: var(--frost);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .progress-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .progress-meta {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #dce7f3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--ice) 0%, var(--navy) 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.gold {
+      background: linear-gradient(90deg, #e0c482 0%, var(--gold) 100%);
+    }
+
+    .mission-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mission-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .mission-desc {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .status-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-badge.done {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-badge.pending {
+      background: #eef2f6;
+      color: var(--text-sub);
+    }
+
+    .status-badge.gold {
+      background: var(--gold-bg);
+      color: #8f6b23;
+      border: 1px solid #ead4a1;
+    }
+
+    .public-note {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--frost-soft);
+      color: var(--navy-soft);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* Segmented Pills */
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    /* Photo upload controls */
+    .photo-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .preview-box {
+      border: 1.5px dashed var(--ice);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fafcfe;
+      margin-bottom: 10px;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .preview-info {
+      font-size: 12px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .my-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .my-photo-item {
+      position: relative;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .my-photo-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .my-photo-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .my-photo-del {
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--danger-bg);
+    }
+
+    .char-count {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 3px;
+    }
+
+    .char-count.ok { color: var(--success); font-weight: 600; }
+
+    /* Album Grid */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .album-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .album-thumb-wrap {
+      position: relative;
+      background: var(--frost-soft);
+      aspect-ratio: 1 / 1;
+    }
+
+    .album-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tag-float {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(20, 38, 66, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+
+    .album-meta {
+      padding: 9px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .album-author {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-heart-btn {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #f5f7fa;
+      flex-shrink: 0;
+    }
+
+    .mini-heart-btn.liked {
+      color: var(--heart);
+      background: var(--heart-bg);
+    }
+
+    /* Feed Cards */
+    .search-input {
+      margin-bottom: 12px;
+    }
+
+    .feed-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .feed-card.motto-card {
+      border-top: 3px solid var(--ice);
+    }
+
+    .feed-card.prayer-card {
+      border-top: 3px solid var(--navy-soft);
+    }
+
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .feed-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .author-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--frost);
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feed-author {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .feed-time {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .feed-type-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--frost-soft);
+      color: var(--navy-soft);
+      flex-shrink: 0;
+    }
+
+    .feed-type-pill.prayer {
+      background: #eaeff5;
+      color: var(--navy);
+    }
+
+    .motto-verse-ref {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ice-dark);
+      margin-bottom: 6px;
+    }
+
+    .motto-body {
+      font-family: "Noto Serif KR", serif;
+      font-size: 15px;
+      line-height: 1.68;
+      color: var(--navy-deep);
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f6f9fd;
+      border-left: 3px solid var(--ice);
+    }
+
+    .prayer-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .prayer-list li {
+      display: flex;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e3ebf3;
+      font-size: 14px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .prayer-list li:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .prayer-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--frost);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feed-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #eef2f6;
+    }
+
+    .react-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #f4f7fb;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+
+    .react-btn.liked {
+      background: var(--heart-bg);
+      color: var(--heart);
+    }
+
+    .react-btn.active {
+      background: var(--frost);
+      color: var(--navy);
+    }
+
+    /* Comments Drawer */
+    .comments-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f6f9fc;
+      border: 1px solid #e2eaf3;
+    }
+
+    .comment-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #e5edf5;
+      font-size: 13.5px;
+    }
+
+    .comment-item:last-of-type { border-bottom: none; }
+
+    .comment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .comment-author {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .comment-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    .comment-del {
+      font-size: 11.5px;
+      color: var(--danger);
+      font-weight: 600;
+      padding: 2px 5px;
+    }
+
+    .comment-text {
+      color: var(--text);
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .comment-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .comment-input:focus { border-color: var(--ice-dark); }
+
+    .comment-submit {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Leaderboard */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .summary-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .summary-label {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #e6edf5;
+      background: #fff;
+      margin-bottom: 8px;
+    }
+
+    .rank-row.top1 { background: var(--gold-bg); border-color: #e6cf98; }
+    .rank-row.top2 { background: var(--silver-bg); border-color: #d3dbe5; }
+    .rank-row.top3 { background: var(--bronze-bg); border-color: #e3c8b2; }
+    .rank-row.top10 { background: #f8fbff; border-color: #d4e3f2; }
+    .rank-row.open-slot {
+      background: #f9fbfd;
+      border: 1.5px dashed #d3dfec;
+      color: var(--text-muted);
+    }
+    .rank-row.is-me { box-shadow: inset 0 0 0 1.5px var(--ice-dark); }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .rank-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: #edf2f7;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .rank-badge.r1 { background: #e8c97a; color: #5f4208; font-size: 16px; }
+    .rank-badge.r2 { background: #cfd8e3; color: #314257; font-size: 16px; }
+    .rank-badge.r3 { background: #ddb08d; color: #5c3317; font-size: 16px; }
+    .rank-badge.rt { background: var(--navy); color: #fff; }
+
+    .rank-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rank-sub {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .rank-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .rank-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-checks {
+      font-size: 11px;
+      color: var(--success);
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .section-divider::before, .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 25;
+      box-shadow: 0 -4px 18px rgba(20, 38, 66, 0.06);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+
+    .nav-btn .nav-ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: var(--navy); }
+    .nav-btn.active .nav-ico { transform: translateY(-1px); }
+
+    /* Empty States */
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 24, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .modal-box.fullscreen {
+      max-width: 480px;
+      height: 92dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 18px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .modal-body-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      background: var(--snow);
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 60dvh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #0e1c31;
+      margin-bottom: 12px;
+    }
+
+    .celebration-box {
+      text-align: center;
+      background: linear-gradient(180deg, #162c4d 0%, #244572 45%, #ffffff 45.2%, #ffffff 100%);
+      overflow: hidden;
+      padding: 32px 22px 24px;
+    }
+
+    .celeb-icon {
+      font-size: 48px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 8px;
+    }
+
+    .celeb-rank {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      border: 1.5px solid #e2c275;
+      color: #7a5814;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    /* Admin */
+    .admin-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .admin-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .admin-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn-xs {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #f5f8fc;
+      color: var(--navy);
+    }
+
+    .btn-xs.warn {
+      background: #fff3dc;
+      border-color: #eed193;
+      color: #845c11;
+    }
+
+    .btn-xs.danger {
+      background: var(--danger-bg);
+      border-color: #f0c2c2;
+      color: var(--danger);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(14, 28, 49, 0.94);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      max-width: calc(100% - 32px);
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error {
+      background: rgba(164, 42, 42, 0.96);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Firebase 설정 미완료 시 표시 -->
+    <div id="configBanner" class="config-banner hidden">
+      <strong>Firebase 설정이 아직 입력되지 않았습니다.</strong><br />
+      <code>index.html</code> 상단의 <code>firebaseConfig</code> 값을 본인 Firebase 프로젝트 정보로 교체해 주세요.
+    </div>
+
+    <!-- 1. 간편 입장 화면 -->
+    <section id="loginScreen" class="login-screen">
+      <div class="login-hero">
+        <div class="snow-layer" id="loginSnow"></div>
+        <div class="hero-inner">
+          <div class="hero-snowflake" aria-hidden="true">❄️</div>
+          <h1 class="login-title" id="loginTitle">2027 동계수련회 미션</h1>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="award-pill">
+          <span>🎁 선착순 10명 시상</span>
+          <span class="count-badge" id="loginAwardCount">0 / 10명 달성</span>
+        </div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label" for="loginName">이름</label>
+            <input id="loginName" class="input" type="text" maxlength="20" placeholder="예: 김예준" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="loginPin">숫자 4자리 PIN</label>
+            <input id="loginPin" class="input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="숫자 4자리 (예: 1234)" required />
+          </div>
+
+          <button id="loginSubmitBtn" class="btn-primary" type="submit">입장하기</button>
+        </form>
+
+        <p class="login-guide">
+          별도 회원가입 없이 바로 입장됩니다.<br />
+          재접속 시 같은 이름과 PIN 4자리를 입력하면 기록이 이어집니다.<br />
+          (동명이인은 PIN 번호로 구분됩니다.)
+        </p>
+      </div>
+
+      <div class="subtle-footer">
+        <button type="button" class="admin-link-btn" data-open-admin="1">관리자</button>
+      </div>
+    </section>
+
+    <!-- 2. 메인 앱 화면 -->
+    <div id="mainApp" class="hidden" style="display:flex; flex-direction:column; flex:1;">
+      <header class="app-header">
+        <div class="snow-layer" id="headerSnow"></div>
+        <div class="header-row">
+          <div class="header-brand">
+            <span aria-hidden="true">❄️</span>
+            <h1 class="header-title" id="headerTitle">2027 동계수련회 미션</h1>
+          </div>
+          <div class="header-actions">
+            <span class="header-chip" id="userNameChip"></span>
+            <button type="button" class="header-icon-btn" id="logoutBtn" title="계정 전환/로그아웃" aria-label="로그아웃">⇄</button>
+            <button type="button" class="header-icon-btn" data-open-admin="1" title="관리자" aria-label="관리자">⚙</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- 탭 1: 나의 미션 -->
+        <section id="tab-mission">
+          <div class="card progress-card">
+            <div class="progress-top">
+              <div class="progress-title" id="myProgressText">나의 미션 진행률: 0 / 3 완료 (0%)</div>
+              <span class="status-badge pending" id="myOverallBadge">진행중</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="myProgressFill" style="width: 0%;"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="missionAwardMeta">🎁 선착순 10명 시상 (현재 0명 달성)</span>
+              <span id="myCompletedRankText"></span>
+            </div>
+          </div>
+
+          <!-- 미션 1: 사진 찍기 -->
+          <div class="card">
+            <div class="mission-head">
+              <div>
+                <h2 class="mission-title">미션 1. 사진 찍기 📷</h2>
+                <p class="mission-desc">슬로건 주제 또는 포토존 사진 1장만 올리면 완료됩니다.</p>
+              </div>
+              <span class="status-badge pending" id="m1Badge">미완료</span>
+            </div>
+
+            <div class="chip-row" id="photoCategoryPicker">
+              <button type="button" class="chip active" data-photo-cat="slogan">슬로건 사진</button>
+              <button type="button" class="chip" data-photo-cat="photozone">포토존 사진</button>
+            </div>
+
+            <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            <input id="galleryInput" type="file" accept="image/*" class="hidden" />
+
+            <div class="photo-btn-grid">
+              <button type="button" class="btn-secondary" id="openCameraBtn">📸 카메라 촬영</button>
+              <button type="button" class="btn-outline" id="openGalleryBtn">🖼️ 갤러리 선택</button>
+            </div>
+
+            <div id="photoPreviewBox" class="preview-box hidden">
+              <img id="photoPreviewImg" class="preview-img" alt="업로드 미리보기" />
+              <div class="preview-info">
+                <span id="photoCompressInfo">자동 압축 완료</span>
+                <button type="button" id="cancelPreviewBtn" style="color:var(--danger); font-weight:700; font-size:12px;">취소</button>
+              </div>
+              <input id="photoCaptionInput" class="input" type="text" maxlength="80" placeholder="한 줄 소감 (선택 입력)" style="margin-bottom:8px;" />
+              <button type="button" id="uploadPhotoBtn" class="btn-primary">사진 업로드하기</button>
+            </div>
+
+            <div id="myPhotosWrap" class="hidden">
+              <div style="font-size:12.5px; font-weight:700; color:var(--text-sub); margin-top:12px;">내가 올린 사진</div>
+              <div id="myPhotosGrid" class="my-photos-grid"></div>
+            </div>
+          </div>
+
+          <!-- 미션 2: 푯대말씀 적기 -->
+          <div class="card">
+            <div class="mission-head">
+              <div>
+                <h2 class="mission-title">미션 2. 푯대말씀 적기 📖</h2>
+                <p class="mission-desc">말씀 구절과 본문 내용 또는 나의 다짐을 작성해 주세요.</p>
+              </div>
+              <span class="status-badge pending" id="m2Badge">미완료</span>
+            </div>
+
+            <div class="public-note">💬 모두가 함께 보고 응원하며 댓글을 나눌 수 있는 공개 공간입니다.</div>
+
+            <div class="field-group">
+              <label class="field-label" for="mottoVerseInput">말씀 구절</label>
+              <input id="mottoVerseInput" class="input" type="text" maxlength="60" placeholder="예: 빌립보서 3:14" />
+            </div>
+
+            <div class="field-group" style="margin-bottom:10px;">
+              <label class="field-label" for="mottoContentInput">본문 또는 나의 다짐 (5자 이상)</label>
+              <textarea id="mottoContentInput" class="textarea" maxlength="500" placeholder="말씀 본문이나 수련회를 향한 다짐을 적어주세요."></textarea>
+              <div class="char-count" id="mottoCharCount">0 / 5자 이상</div>
+            </div>
+
+            <button type="button" id="saveMottoBtn" class="btn-primary">푯대말씀 저장하기</button>
+          </div>
+
+          <!-- 미션 3: 기도제목 세 가지 -->
+          <div class="card">
+            <div class="mission-head">
+              <div>
+                <h2 class="mission-title">미션 3. 기도제목 세 가지 🙏</h2>
+                <p class="mission-desc">세 가지 기도제목을 각각 5자 이상 작성해 주세요.</p>
+              </div>
+              <span class="status-badge pending" id="m3Badge">미완료</span>
+            </div>
+
+            <div class="public-note">🤍 모두가 함께 읽고 좋아요와 기도의 댓글을 남길 수 있습니다.</div>
+
+            <div class="field-group">
+              <label class="field-label" for="prayer1Input">1번 기도제목</label>
+              <input id="prayer1Input" class="input" type="text" maxlength="200" placeholder="첫 번째 기도제목을 적어주세요 (5자 이상)" />
+              <div class="char-count" id="p1CharCount">0 / 5자 이상</div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="prayer2Input">2번 기도제목</label>
+              <input id="prayer2Input" class="input" type="text" maxlength="200" placeholder="두 번째 기도제목을 적어주세요 (5자 이상)" />
+              <div class="char-count" id="p2CharCount">0 / 5자 이상</div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:12px;">
+              <label class="field-label" for="prayer3Input">3번 기도제목</label>
+              <input id="prayer3Input" class="input" type="text" maxlength="200" placeholder="세 번째 기도제목을 적어주세요 (5자 이상)" />
+              <div class="char-count" id="p3CharCount">0 / 5자 이상</div>
+            </div>
+
+            <button type="button" id="savePrayerBtn" class="btn-primary">기도제목 저장하기</button>
+          </div>
+        </section>
+
+        <!-- 탭 2: 미션 앨범 -->
+        <section id="tab-album" class="hidden">
+          <div class="chip-row" id="albumFilterRow">
+            <button type="button" class="chip active" data-album-filter="all">전체</button>
+            <button type="button" class="chip" data-album-filter="slogan">슬로건</button>
+            <button type="button" class="chip" data-album-filter="photozone">포토존</button>
+            <button type="button" class="btn-secondary" id="refreshAlbumBtn" style="margin-left:auto; padding:6px 12px; font-size:12.5px;">↻ 새로고침</button>
+          </div>
+
+          <div id="albumGrid" class="album-grid"></div>
+          <div id="albumEmpty" class="empty-state hidden">아직 업로드된 사진이 없습니다.<br />첫 번째 겨울 추억을 남겨보세요!</div>
+
+          <div style="text-align:center; margin-top:14px;">
+            <button type="button" id="loadMoreAlbumBtn" class="btn-outline hidden" style="width:100%;">사진 더 보기</button>
+          </div>
+        </section>
+
+        <!-- 탭 3: 나눔 피드 -->
+        <section id="tab-feed" class="hidden">
+          <div class="chip-row" id="feedFilterRow">
+            <button type="button" class="chip active" data-feed-filter="all">전체</button>
+            <button type="button" class="chip" data-feed-filter="motto">푯대말씀</button>
+            <button type="button" class="chip" data-feed-filter="prayer">기도제목</button>
+          </div>
+
+          <input id="feedSearchInput" class="input search-input" type="search" placeholder="이름 또는 내용으로 검색..." />
+
+          <div id="feedList"></div>
+          <div id="feedEmpty" class="empty-state hidden">아직 나누어진 말씀이나 기도제목이 없습니다.</div>
+        </section>
+
+        <!-- 탭 4: 달성 집계표 -->
+        <section id="tab-rank" class="hidden">
+          <div class="summary-grid">
+            <div class="summary-box">
+              <div class="summary-val" id="statTotal">0</div>
+              <div class="summary-label">전체 참여</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-val" id="statCompleted">0</div>
+              <div class="summary-label">미션 완료</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-val" id="statRemaining">10</div>
+              <div class="summary-label">남은 시상권</div>
+            </div>
+          </div>
+
+          <div class="card progress-card">
+            <div class="progress-top">
+              <div class="progress-title">🎁 선착순 10명 시상 현황</div>
+              <span class="status-badge gold" id="rankCapBadge">0 / 10명</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill gold" id="rankCapFill" style="width:0%;"></div>
+            </div>
+            <div class="progress-meta">
+              <span>서버 완료 시각 기준 공정 집계</span>
+              <span id="rankCapDesc">남은 자리: 10명</span>
+            </div>
+          </div>
+
+          <div id="leaderboardList"></div>
+
+          <div style="text-align:center; margin-top:12px;">
+            <button type="button" id="toggleInProgressBtn" class="btn-outline" style="width:100%; font-size:13px;">진행 중인 참가자 현황 보기 (0명)</button>
+          </div>
+          <div id="inProgressList" class="hidden" style="margin-top:10px;"></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="하단 메뉴">
+        <button type="button" class="nav-btn active" data-tab="mission">
+          <span class="nav-ico">❄️</span>
+          <span>나의 미션</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="album">
+          <span class="nav-ico">🖼️</span>
+          <span>미션 앨범</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="feed">
+          <span class="nav-ico">💬</span>
+          <span>나눔 피드</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="rank">
+          <span class="nav-ico">🏆</span>
+          <span>달성 집계표</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 사진 크게 보기 모달 -->
+  <div id="photoModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div id="modalPhotoTitle" style="font-weight:800; color:var(--navy); font-size:15px;"></div>
+        <button type="button" id="closePhotoModalBtn" style="font-size:20px; color:var(--text-sub); padding:2px 6px;">✕</button>
+      </div>
+      <img id="modalPhotoImg" class="lightbox-img" alt="확대 사진" />
+      <div id="modalPhotoCaption" style="font-size:14px; color:var(--text); margin-bottom:6px; word-break:break-word;"></div>
+      <div id="modalPhotoTime" style="font-size:12px; color:var(--text-muted); margin-bottom:12px;"></div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="modalPhotoLikeBtn" class="react-btn">❤️ 좋아요 0</button>
+        <button type="button" id="modalPhotoDeleteBtn" class="btn-danger hidden">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 달성 축하 모달 -->
+  <div id="celebModal" class="modal-backdrop hidden">
+    <div class="modal-box celebration-box">
+      <div class="snow-layer" id="celebSnow"></div>
+      <div class="celeb-icon">🎉❄️</div>
+      <h2 style="margin:0; font-size:21px; color:#fff; position:relative; z-index:2;">모든 미션을 달성했습니다!</h2>
+      <div style="padding-top:34px;">
+        <div id="celebMessage" style="font-size:15px; font-weight:700; color:var(--navy);"></div>
+        <div class="celeb-rank" id="celebRankBadge">선착순 1번째 달성</div>
+        <p id="celebSubText" style="font-size:13px; color:var(--text-sub); margin:12px 0 18px; line-height:1.5;"></p>
+        <button type="button" id="closeCelebBtn" class="btn-primary">집계표 확인하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 관리자 비밀번호 모달 -->
+  <div id="adminAuthModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:340px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:16px; color:var(--navy);">관리자 인증</h3>
+        <button type="button" id="closeAdminAuthBtn" style="font-size:18px; color:var(--text-sub);">✕</button>
+      </div>
+      <form id="adminAuthForm">
+        <div class="field-group">
+          <input id="adminPwInput" class="input" type="password" placeholder="관리자 비밀번호 입력" required />
+        </div>
+        <button type="submit" class="btn-primary">확인</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 관리자 패널 모달 -->
+  <div id="adminPanelModal" class="modal-backdrop hidden">
+    <div class="modal-box fullscreen">
+      <div class="modal-header">
+        <strong style="font-size:16px;">관리자 모드</strong>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" id="exportCsvBtn" style="background:rgba(255,255,255,0.16); color:#fff; padding:6px 10px; border-radius:8px; font-size:12.5px; font-weight:700;">CSV 백업</button>
+          <button type="button" id="closeAdminPanelBtn" style="color:#fff; font-size:20px; padding:0 4px;">✕</button>
+        </div>
+      </div>
+
+      <div style="padding:10px 14px; background:#fff; border-bottom:1px solid var(--border);">
+        <div class="chip-row" style="margin-bottom:0;" id="adminTabRow">
+          <button type="button" class="chip active" data-admin-tab="users">참가자·순위</button>
+          <button type="button" class="chip" data-admin-tab="photos">사진 관리</button>
+          <button type="button" class="chip" data-admin-tab="comments">댓글 관리</button>
+        </div>
+      </div>
+
+      <div class="modal-body-scroll">
+        <div id="adminUsersView">
+          <div class="chip-row" id="adminUserFilterRow">
+            <button type="button" class="chip active" data-au-filter="all">전체</button>
+            <button type="button" class="chip" data-au-filter="done">완료</button>
+            <button type="button" class="chip" data-au-filter="ing">진행중</button>
+            <button type="button" class="chip" data-au-filter="excluded">순위제외</button>
+          </div>
+          <input id="adminUserSearch" class="input search-input" type="search" placeholder="참가자 이름 검색..." />
+          <div id="adminUsersList"></div>
+        </div>
+
+        <div id="adminPhotosView" class="hidden">
+          <div id="adminPhotosList"></div>
+        </div>
+
+        <div id="adminCommentsView" class="hidden">
+          <div id="adminCommentsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      where,
+      orderBy,
+      limit,
+      startAfter,
+      serverTimestamp,
+      arrayUnion,
+      arrayRemove,
+      increment
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    // =========================================================================
+    // [설정 영역] 필요 시 ADMIN_PASSWORD 만 원하는 비밀번호로 변경하세요.
+    // =========================================================================
+    const APP_CONFIG = {
+      APP_TITLE: "2027 동계수련회 미션",
+      AWARD_LIMIT: 10,
+      REQUIRED_PHOTOS: 1,
+      MIN_TEXT_LENGTH: 5,
+      MAX_COMMENT_LENGTH: 200,
+      PHOTO_MAX_WIDTH: 960,
+      PHOTO_QUALITY: 0.72,
+      ALBUM_PAGE_SIZE: 12,
+      ADMIN_PASSWORD: "2027winter",
+      COLLECTIONS: {
+        participants: "winter2027_participants",
+        photos: "winter2027_photos",
+        comments: "winter2027_comments"
+      },
+      firebaseConfig: {
+        apiKey: "AIzaSyBnA6wUDwtDk0uXunRkKW7Flb8fSKfYgWM",
+        authDomain: "winter-retreat-35ddd.firebaseapp.com",
+        projectId: "winter-retreat-35ddd",
+        storageBucket: "winter-retreat-35ddd.firebasestorage.app",
+        messagingSenderId: "109281129026",
+        appId: "1:109281129026:web:41d08dacdd952d7a0a33db",
+        measurementId: "G-293ES8M6VM"
+      }
+    };
+    // =========================================================================
+
+    const SESSION_KEY = "winter2027_mission_session";
+    const COL = APP_CONFIG.COLLECTIONS;
+
+    // 상태 변수
+    let db = null;
+    let isConfigured = false;
+    let isAdmin = false;
+    let currentUser = null;
+    let allParticipants = [];
+    let participantsLoaded = false;
+
+    let selectedPhotoCat = "slogan";
+    let pendingCompressedData = "";
+    let myPhotos = [];
+
+    let albumPhotos = [];
+    let albumLastDoc = null;
+    let albumHasMore = false;
+    let albumFilter = "all";
+    let albumLoadedOnce = false;
+    let modalPhotoId = null;
+
+    let feedFilter = "all";
+    let feedSearch = "";
+    const openCommentKeys = new Set();
+    const commentCache = new Map();
+    const commentDrafts = new Map();
+    const commentLoading = new Set();
+
+    let showInProgress = false;
+    let adminUserFilter = "all";
+    let adminUserSearch = "";
+    let adminActiveTab = "users";
+    let adminAllPhotos = [];
+    let adminAllComments = [];
+
+    // DOM 헬퍼
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeImageSrc(dataUrl) {
+      if (typeof dataUrl !== "string") return "";
+      if (/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(dataUrl)) return dataUrl;
+      return "";
+    }
+
+    function showToast(msg, isError = false) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.toggle("error", isError);
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function toMillis(ts) {
+      if (!ts) return 0;
+      if (typeof ts.toMillis === "function") return ts.toMillis();
+      if (typeof ts.seconds === "number") return ts.seconds * 1000 + Math.floor((ts.nanoseconds || 0) / 1e6);
+      if (ts instanceof Date) return ts.getTime();
+      return Number(ts) || 0;
+    }
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function formatTimeHMS(ts) {
+      const ms = toMillis(ts);
+      if (!ms) return "기록 중...";
+      const d = new Date(ms);
+      return `${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+    }
+
+    function formatShortTime(ts) {
+      const ms = toMillis(ts);
+      if (!ms) return "방금 전";
+      const d = new Date(ms);
+      return `${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+
+    function formatCsvTime(ts) {
+      const ms = toMillis(ts);
+      if (!ms) return "";
+      const d = new Date(ms);
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+    }
+
+    // 안전한 해시 (HTTPS Web Crypto + 폴백)
+    async function sha256Hex(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const data = new TextEncoder().encode(text);
+        const hash = await window.crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0") +
+             Math.abs(h1 ^ h2).toString(16).padStart(8, "0");
+    }
+
+    // 눈송이 애니메이션 생성
+    function buildSnow(containerId, count, tall = false) {
+      const wrap = $(containerId);
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      const glyphs = ["•", "❄", "·", "❅"];
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("span");
+        s.className = "flake";
+        s.textContent = glyphs[i % glyphs.length];
+        s.style.left = `${(i * 97 + Math.random() * 13) % 100}%`;
+        s.style.fontSize = `${7 + Math.random() * 7}px`;
+        s.style.animationName = tall ? "fall-tall" : "fall";
+        s.style.animationDuration = `${6 + Math.random() * 7}s`;
+        s.style.animationDelay = `-${Math.random() * 10}s`;
+        wrap.appendChild(s);
+      }
+    }
+
+    // 이미지 압축 (가로/세로 최대 960px, JPEG 0.72)
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(objectUrl);
+          try {
+            const drawAt = (maxDim, quality) => {
+              let { width, height } = img;
+              if (width > maxDim || height > maxDim) {
+                if (width >= height) {
+                  height = Math.round((height * maxDim) / width);
+                  width = maxDim;
+                } else {
+                  width = Math.round((width * maxDim) / height);
+                  height = maxDim;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, width);
+              canvas.height = Math.max(1, height);
+              const ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#FFFFFF";
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              return canvas.toDataURL("image/jpeg", quality);
+            };
+
+            let dataUrl = drawAt(APP_CONFIG.PHOTO_MAX_WIDTH, APP_CONFIG.PHOTO_QUALITY);
+            if (dataUrl.length > 350000) dataUrl = drawAt(APP_CONFIG.PHOTO_MAX_WIDTH, 0.55);
+            if (dataUrl.length > 400000) dataUrl = drawAt(720, 0.55);
+            if (dataUrl.length > 480000) dataUrl = drawAt(600, 0.48);
+            resolve(dataUrl);
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error("이미지 파일을 읽을 수 없습니다."));
+        };
+        img.src = objectUrl;
+      });
+    }
+
+    function getCompletedSorted() {
+      return allParticipants
+        .filter((p) => p.allCompleted && !p.excluded)
+        .sort((a, b) => {
+          const ta = toMillis(a.completedAt) || Number.MAX_SAFE_INTEGER;
+          const tb = toMillis(b.completedAt) || Number.MAX_SAFE_INTEGER;
+          if (ta !== tb) return ta - tb;
+          return a.id.localeCompare(b.id);
+        });
+    }
+
+    // 초기화
+    function init() {
+      document.title = APP_CONFIG.APP_TITLE;
+      $("loginTitle").textContent = APP_CONFIG.APP_TITLE;
+      $("headerTitle").textContent = APP_CONFIG.APP_TITLE;
+
+      buildSnow("loginSnow", 18, false);
+      buildSnow("headerSnow", 12, false);
+      buildSnow("celebSnow", 20, true);
+
+      const cfg = APP_CONFIG.firebaseConfig;
+      isConfigured = Boolean(cfg && cfg.apiKey && cfg.apiKey !== "YOUR_API_KEY" && cfg.projectId && cfg.projectId !== "YOUR_PROJECT_ID");
+
+      if (!isConfigured) {
+        $("configBanner").classList.remove("hidden");
+        bindEvents();
+        return;
+      }
+
+      try {
+        const app = initializeApp(cfg);
+        db = getFirestore(app);
+        try { getAnalytics(app); } catch (_) { /* 차단 환경 무시 */ }
+      } catch (err) {
+        console.error(err);
+        showToast("Firebase 초기화에 실패했습니다.", true);
+        return;
+      }
+
+      bindEvents();
+      subscribeParticipants();
+      restoreSession();
+    }
+
+    // 참가자 실시간 구독
+    let unsubParticipants = null;
+    function subscribeParticipants() {
+      if (unsubParticipants) unsubParticipants();
+      unsubParticipants = onSnapshot(
+        collection(db, COL.participants),
+        (snap) => {
+          allParticipants = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          participantsLoaded = true;
+
+          if (currentUser) {
+            const latest = allParticipants.find((p) => p.id === currentUser.id);
+            if (latest) {
+              currentUser = latest;
+              renderMyMissionStatus();
+            } else {
+              clearSession();
+              showToast("계정 정보가 삭제되어 로그아웃되었습니다.", true);
+            }
+          }
+
+          renderAwardCounters();
+          renderFeed();
+          renderLeaderboard();
+          if (!$("adminPanelModal").classList.contains("hidden") && adminActiveTab === "users") {
+            renderAdminUsers();
+          }
+        },
+        (err) => {
+          console.error("participants snapshot error:", err);
+          showToast("데이터를 불러오는 중 오류가 발생했습니다.", true);
+        }
+      );
+    }
+
+    // 세션 저장·복원
+    async function restoreSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || !saved.id) return;
+
+        const snap = await getDoc(doc(db, COL.participants, saved.id));
+        if (!snap.exists()) {
+          localStorage.removeItem(SESSION_KEY);
+          return;
+        }
+        currentUser = { id: snap.id, ...snap.data() };
+        enterMainApp();
+      } catch (err) {
+        console.warn("restore session failed:", err);
+      }
+    }
+
+    function clearSession() {
+      localStorage.removeItem(SESSION_KEY);
+      currentUser = null;
+      myPhotos = [];
+      cancelPhotoPreview();
+      $("mainApp").classList.add("hidden");
+      $("loginScreen").classList.remove("hidden");
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      if (!isConfigured) {
+        showToast("먼저 index.html의 Firebase 설정을 입력해 주세요.", true);
+        return;
+      }
+      const name = $("loginName").value.trim().replace(/\s+/g, " ");
+      const pin = $("loginPin").value.trim();
+
+      if (!name) return showToast("이름을 입력해 주세요.", true);
+      if (!/^\d{4}$/.test(pin)) return showToast("숫자 4자리 PIN을 입력해 주세요.", true);
+
+      const btn = $("loginSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "입장 중...";
+
+      try {
+        const idHash = await sha256Hex(`winter2027:${name}:${pin}`);
+        const pinHash = await sha256Hex(`pin2027:${pin}`);
+        const userId = `p_${idHash.slice(0, 24)}`;
+        const userRef = doc(db, COL.participants, userId);
+        const snap = await getDoc(userRef);
+
+        if (snap.exists()) {
+          currentUser = { id: snap.id, ...snap.data() };
+          showToast(`${name}님, 다시 오신 것을 환영합니다!`);
+        } else {
+          const newData = {
+            name,
+            pinHash,
+            photoCount: 0,
+            mission1Done: false,
+            mottoVerse: "",
+            mottoContent: "",
+            mission2Done: false,
+            prayer1: "",
+            prayer2: "",
+            prayer3: "",
+            mission3Done: false,
+            allCompleted: false,
+            completedAt: null,
+            hadDeletedPhotoAfterComplete: false,
+            excluded: false,
+            mottoLikedBy: [],
+            prayerLikedBy: [],
+            mottoCommentCount: 0,
+            prayerCommentCount: 0,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          };
+          await setDoc(userRef, newData);
+          const createdSnap = await getDoc(userRef);
+          currentUser = { id: createdSnap.id, ...createdSnap.data() };
+          showToast(`${name}님, 반갑습니다! 미션을 시작해 보세요.`);
+        }
+
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ id: currentUser.id, name: currentUser.name }));
+        enterMainApp();
+      } catch (err) {
+        console.error(err);
+        showToast("입장 처리 중 오류가 발생했습니다. 네트워크·보안 규칙을 확인해 주세요.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "입장하기";
+      }
+    }
+
+    function enterMainApp() {
+      $("loginScreen").classList.add("hidden");
+      $("mainApp").classList.remove("hidden");
+      $("userNameChip").textContent = currentUser.name;
+
+      $("mottoVerseInput").value = currentUser.mottoVerse || "";
+      $("mottoContentInput").value = currentUser.mottoContent || "";
+      $("prayer1Input").value = currentUser.prayer1 || "";
+      $("prayer2Input").value = currentUser.prayer2 || "";
+      $("prayer3Input").value = currentUser.prayer3 || "";
+      updateCharCounters();
+
+      renderMyMissionStatus();
+      renderAwardCounters();
+      renderFeed();
+      renderLeaderboard();
+      loadMyPhotos();
+      switchTab("mission");
+    }
+
+    function switchTab(tabName) {
+      ["mission", "album", "feed", "rank"].forEach((t) => {
+        $(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      if (tabName === "album" && !albumLoadedOnce) {
+        loadAlbumPhotos(true);
+      }
+      if (tabName === "feed") {
+        renderFeed();
+      }
+      if (tabName === "rank") {
+        renderLeaderboard();
+      }
+    }
+
+    // 공통 시상 카운터
+    function renderAwardCounters() {
+      const completed = getCompletedSorted();
+      const count = completed.length;
+      const cap = APP_CONFIG.AWARD_LIMIT;
+      const capped = Math.min(count, cap);
+
+      $("loginAwardCount").textContent = `${capped} / ${cap}명 달성`;
+      $("missionAwardMeta").textContent = `🎁 선착순 ${cap}명 시상 (현재 ${count}명 달성)`;
+      $("rankCapBadge").textContent = `${capped} / ${cap}명`;
+      $("rankCapFill").style.width = `${Math.round((capped / cap) * 100)}%`;
+      $("rankCapDesc").textContent = count >= cap ? "시상권 마감 (계속 도전 가능!)" : `남은 자리: ${cap - count}명`;
+
+      $("statTotal").textContent = allParticipants.length;
+      $("statCompleted").textContent = count;
+      $("statRemaining").textContent = Math.max(0, cap - count);
+    }
+
+    // 나의 미션 상태 렌더링
+    function renderMyMissionStatus() {
+      if (!currentUser) return;
+      const m1 = Boolean(currentUser.mission1Done);
+      const m2 = Boolean(currentUser.mission2Done);
+      const m3 = Boolean(currentUser.mission3Done);
+      const doneCnt = [m1, m2, m3].filter(Boolean).length;
+      const pct = Math.round((doneCnt / 3) * 100);
+
+      $("myProgressText").textContent = `나의 미션 진행률: ${doneCnt} / 3 완료 (${pct}%)`;
+      $("myProgressFill").style.width = `${pct}%`;
+
+      const setBadge = (id, ok) => {
+        const el = $(id);
+        el.textContent = ok ? "완료 ✓" : "미완료";
+        el.className = `status-badge ${ok ? "done" : "pending"}`;
+      };
+      setBadge("m1Badge", m1);
+      setBadge("m2Badge", m2);
+      setBadge("m3Badge", m3);
+
+      const overall = $("myOverallBadge");
+      if (currentUser.allCompleted) {
+        overall.textContent = currentUser.excluded ? "제외됨" : "달성 완료 🎉";
+        overall.className = `status-badge ${currentUser.excluded ? "pending" : "gold"}`;
+        const idx = getCompletedSorted().findIndex((p) => p.id === currentUser.id);
+        $("myCompletedRankText").textContent = idx >= 0 ? `현재 ${idx + 1}위 달성` : "";
+      } else {
+        overall.textContent = "진행중";
+        overall.className = `status-badge pending";
+        $("myCompletedRankText").textContent = "";
+      }
+
+      $("saveMottoBtn").textContent = m2 ? "푯대말씀 수정하기" : "푯대말씀 저장하기";
+      $("savePrayerBtn").textContent = m3 ? "기도제목 수정하기" : "기도제목 저장하기";
+    }
+
+    function updateCharCounters() {
+      const minLen = APP_CONFIG.MIN_TEXT_LENGTH;
+      const setCnt = (inputId, outId) => {
+        const len = $(inputId).value.trim().length;
+        const el = $(outId);
+        el.textContent = len >= minLen ? `${len}자 (작성 기준 충족 ✓)` : `${len} / ${minLen}자 이상`;
+        el.classList.toggle("ok", len >= minLen);
+      };
+      setCnt("mottoContentInput", "mottoCharCount");
+      setCnt("prayer1Input", "p1CharCount");
+      setCnt("prayer2Input", "p2CharCount");
+      setCnt("prayer3Input", "p3CharCount");
+    }
+
+    // 내 사진 목록 불러오기
+    async function loadMyPhotos() {
+      if (!currentUser || !db) return;
+      try {
+        const q = query(collection(db, COL.photos), where("participantId", "==", currentUser.id));
+        const snap = await getDocs(q);
+        myPhotos = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+        renderMyPhotos();
+      } catch (err) {
+        console.error("loadMyPhotos error:", err);
+      }
+    }
+
+    function renderMyPhotos() {
+      const wrap = $("myPhotosWrap");
+      const grid = $("myPhotosGrid");
+      if (!myPhotos.length) {
+        wrap.classList.add("hidden");
+        grid.innerHTML = "";
+        return;
+      }
+      wrap.classList.remove("hidden");
+      grid.innerHTML = myPhotos.map((p) => {
+        const label = p.category === "photozone" ? "포토존" : "슬로건";
+        return `
+          <div class="my-photo-item">
+            <img src="${safeImageSrc(p.imageData)}" alt="${label} 사진" data-open-photo="${escapeHtml(p.id)}" data-photo-source="mine" />
+            <div class="my-photo-bar">
+              <span>${label}</span>
+              <button type="button" class="my-photo-del" data-del-my-photo="${escapeHtml(p.id)}">삭제</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function handleFileSelected(file) {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        return showToast("이미지 파일만 선택할 수 있습니다.", true);
+      }
+      try {
+        showToast("사진을 압축하는 중입니다...");
+        const compressed = await compressImage(file);
+        pendingCompressedData = compressed;
+        const approxKb = Math.round((compressed.length * 0.75) / 1024);
+        $("photoPreviewImg").src = compressed;
+        $("photoCompressInfo").textContent = `자동 압축 완료 (약 ${approxKb}KB)`;
+        $("photoPreviewBox").classList.remove("hidden");
+      } catch (err) {
+        console.error(err);
+        showToast("사진을 처리하지 못했습니다. 다른 사진으로 시도해 주세요.", true);
+      }
+    }
+
+    function cancelPhotoPreview() {
+      pendingCompressedData = "";
+      $("photoPreviewImg").src = "";
+      $("photoCaptionInput").value = "";
+      $("photoPreviewBox").classList.add("hidden");
+      $("cameraInput").value = "";
+      $("galleryInput").value = "";
+    }
+
+    // 완료 여부 확인 및 서버 시각 1회 고정
+    async function checkAndMarkCompletion(userRef) {
+      const freshSnap = await getDoc(userRef);
+      if (!freshSnap.exists()) return;
+      const fresh = { id: freshSnap.id, ...freshSnap.data() };
+      const allDone = Boolean(fresh.mission1Done && fresh.mission2Done && fresh.mission3Done);
+
+      if (allDone && !fresh.allCompleted) {
+        await updateDoc(userRef, {
+          allCompleted: true,
+          completedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        const verifiedSnap = await getDoc(userRef);
+        const verified = { id: verifiedSnap.id, ...verifiedSnap.data() };
+        const allSnap = await getDocs(collection(db, COL.participants));
+        const ranked = allSnap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((p) => p.allCompleted && !p.excluded)
+          .sort((a, b) => {
+            const ta = toMillis(a.completedAt) || Number.MAX_SAFE_INTEGER;
+            const tb = toMillis(b.completedAt) || Number.MAX_SAFE_INTEGER;
+            if (ta !== tb) return ta - tb;
+            return a.id.localeCompare(b.id);
+          });
+        const rank = ranked.findIndex((p) => p.id === verified.id) + 1;
+        openCelebration(rank || ranked.length);
+      }
+    }
+
+    function openCelebration(rank) {
+      $("celebMessage").textContent = `${currentUser.name}님, 세 가지 미션을 모두 완료하셨어요!`;
+      $("celebRankBadge").textContent = `선착순 ${rank}번째 달성`;
+      $("celebSubText").textContent =
+        rank <= APP_CONFIG.AWARD_LIMIT
+          ? `선착순 ${APP_CONFIG.AWARD_LIMIT}명 시상권 안에 드셨습니다! 🎁`
+          : `아쉽게도 선착순 ${APP_CONFIG.AWARD_LIMIT}명은 마감되었지만 끝까지 완주해 주셔서 감사합니다!`;
+      $("celebModal").classList.remove("hidden");
+    }
+
+    // 사진 업로드
+    async function uploadPhoto() {
+      if (!pendingCompressedData || !currentUser) return;
+      const btn = $("uploadPhotoBtn");
+      btn.disabled = true;
+      btn.textContent = "업로드 중...";
+
+      try {
+        const caption = $("photoCaptionInput").value.trim().slice(0, 80);
+        const photoDoc = await addDoc(collection(db, COL.photos), {
+          participantId: currentUser.id,
+          name: currentUser.name,
+          category: selectedPhotoCat,
+          imageData: pendingCompressedData,
+          caption,
+          likedBy: [],
+          createdAt: serverTimestamp()
+        });
+
+        const userRef = doc(db, COL.participants, currentUser.id);
+        const countSnap = await getDocs(query(collection(db, COL.photos), where("participantId", "==", currentUser.id)));
+        const photoCount = countSnap.size;
+        const m1Done = photoCount >= APP_CONFIG.REQUIRED_PHOTOS;
+
+        await updateDoc(userRef, {
+          photoCount,
+          mission1Done: m1Done,
+          updatedAt: serverTimestamp()
+        });
+
+        cancelPhotoPreview();
+        await loadMyPhotos();
+
+        const uploadedSnap = await getDoc(photoDoc);
+        if (albumLoadedOnce && uploadedSnap.exists()) {
+          albumPhotos.unshift({ id: uploadedSnap.id, ...uploadedSnap.data() });
+          renderAlbum();
+        }
+
+        showToast("사진이 업로드되었습니다!");
+        await checkAndMarkCompletion(userRef);
+      } catch (err) {
+        console.error(err);
+        showToast("사진 업로드에 실패했습니다. 잠시 후 다시 시도해 주세요.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "사진 업로드하기";
+      }
+    }
+
+    // 사진 삭제
+    async function deletePhotoById(photoId, ownerId) {
+      if (!confirm("이 사진을 삭제하시겠습니까?\n(사진이 0장이 되면 미션 1은 미완료로 돌아갑니다.)")) return;
+      try {
+        await deleteDoc(doc(db, COL.photos, photoId));
+
+        const pRef = doc(db, COL.participants, ownerId);
+        const pSnap = await getDoc(pRef);
+        if (pSnap.exists()) {
+          const pData = pSnap.data();
+          const remainSnap = await getDocs(query(collection(db, COL.photos), where("participantId", "==", ownerId)));
+          const remainCount = remainSnap.size;
+          const m1Done = remainCount >= APP_CONFIG.REQUIRED_PHOTOS;
+
+          const patch = {
+            photoCount: remainCount,
+            mission1Done: m1Done,
+            updatedAt: serverTimestamp()
+          };
+          if (!m1Done && pData.allCompleted) {
+            patch.allCompleted = false;
+            patch.completedAt = null;
+            patch.hadDeletedPhotoAfterComplete = true;
+          }
+          await updateDoc(pRef, patch);
+        }
+
+        myPhotos = myPhotos.filter((x) => x.id !== photoId);
+        albumPhotos = albumPhotos.filter((x) => x.id !== photoId);
+        adminAllPhotos = adminAllPhotos.filter((x) => x.id !== photoId);
+
+        renderMyPhotos();
+        renderAlbum();
+        if (!$("adminPanelModal").classList.contains("hidden") && adminActiveTab === "photos") {
+          renderAdminPhotos();
+        }
+        $("photoModal").classList.add("hidden");
+        showToast("사진을 삭제했습니다.");
+      } catch (err) {
+        console.error(err);
+        showToast("사진 삭제에 실패했습니다.", true);
+      }
+    }
+
+    // 푯대말씀 저장
+    async function saveMotto() {
+      if (!currentUser) return;
+      const verse = $("mottoVerseInput").value.trim();
+      const content = $("mottoContentInput").value.trim();
+      if (verse.length < 2) return showToast("말씀 구절을 입력해 주세요. (예: 빌립보서 3:14)", true);
+      if (content.length < APP_CONFIG.MIN_TEXT_LENGTH) {
+        return showToast(`본문 또는 다짐을 ${APP_CONFIG.MIN_TEXT_LENGTH}자 이상 적어 주세요.`, true);
+      }
+
+      const btn = $("saveMottoBtn");
+      btn.disabled = true;
+      btn.textContent = "저장 중...";
+
+      try {
+        const userRef = doc(db, COL.participants, currentUser.id);
+        await updateDoc(userRef, {
+          mottoVerse: verse,
+          mottoContent: content,
+          mission2Done: true,
+          updatedAt: serverTimestamp()
+        });
+        showToast("푯대말씀이 저장되었습니다!");
+        await checkAndMarkCompletion(userRef);
+      } catch (err) {
+        console.error(err);
+        showToast("저장 중 오류가 발생했습니다.", true);
+      } finally {
+        btn.disabled = false;
+        renderMyMissionStatus();
+      }
+    }
+
+    // 기도제목 저장
+    async function savePrayers() {
+      if (!currentUser) return;
+      const p1 = $("prayer1Input").value.trim();
+      const p2 = $("prayer2Input").value.trim();
+      const p3 = $("prayer3Input").value.trim();
+      const minLen = APP_CONFIG.MIN_TEXT_LENGTH;
+
+      if (p1.length < minLen || p2.length < minLen || p3.length < minLen) {
+        return showToast(`기도제목 3가지를 모두 ${minLen}자 이상 적어 주세요.`, true);
+      }
+
+      const btn = $("savePrayerBtn");
+      btn.disabled = true;
+      btn.textContent = "저장 중...";
+
+      try {
+        const userRef = doc(db, COL.participants, currentUser.id);
+        await updateDoc(userRef, {
+          prayer1: p1,
+          prayer2: p2,
+          prayer3: p3,
+          mission3Done: true,
+          updatedAt: serverTimestamp()
+        });
+        showToast("기도제목 세 가지가 저장되었습니다!");
+        await checkAndMarkCompletion(userRef);
+      } catch (err) {
+        console.error(err);
+        showToast("저장 중 오류가 발생했습니다.", true);
+      } finally {
+        btn.disabled = false;
+        renderMyMissionStatus();
+      }
+    }
+
+    // 미션 앨범 불러오기
+    async function loadAlbumPhotos(reset = false) {
+      if (!db) return;
+      const btn = $("loadMoreAlbumBtn");
+      btn.disabled = true;
+      btn.textContent = "불러오는 중...";
+
+      try {
+        if (reset) {
+          albumPhotos = [];
+          albumLastDoc = null;
+          albumHasMore = false;
+        }
+        const constraints = [
+          orderBy("createdAt", "desc"),
+          limit(APP_CONFIG.ALBUM_PAGE_SIZE)
+        ];
+        if (albumLastDoc) constraints.push(startAfter(albumLastDoc));
+
+        const snap = await getDocs(query(collection(db, COL.photos), ...constraints));
+        const fetched = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        albumPhotos = reset ? fetched : [...albumPhotos, ...fetched];
+        albumLastDoc = snap.docs.length ? snap.docs[snap.docs.length - 1] : albumLastDoc;
+        albumHasMore = snap.docs.length === APP_CONFIG.ALBUM_PAGE_SIZE;
+        albumLoadedOnce = true;
+
+        renderAlbum();
+      } catch (err) {
+        console.error(err);
+        showToast("앨범 사진을 불러오지 못했습니다.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "사진 더 보기";
+      }
+    }
+
+    function renderAlbum() {
+      const grid = $("albumGrid");
+      const empty = $("albumEmpty");
+      const moreBtn = $("loadMoreAlbumBtn");
+
+      const list = albumPhotos.filter((p) => albumFilter === "all" || p.category === albumFilter);
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+      } else {
+        empty.classList.add("hidden");
+        grid.innerHTML = list.map((p) => {
+          const likedBy = Array.isArray(p.likedBy) ? p.likedBy : [];
+          const liked = currentUser && likedBy.includes(currentUser.id);
+          const tag = p.category === "photozone" ? "포토존" : "슬로건";
+          return `
+            <div class="album-card" data-open-photo="${escapeHtml(p.id)}" data-photo-source="album">
+              <div class="album-thumb-wrap">
+                <img src="${safeImageSrc(p.imageData)}" alt="${escapeHtml(p.name)} ${tag}" loading="lazy" />
+                <span class="tag-float">${tag}</span>
+              </div>
+              <div class="album-meta">
+                <div class="album-author">${escapeHtml(p.name)}</div>
+                <button type="button" class="mini-heart-btn ${liked ? "liked" : ""}" data-like-photo="${escapeHtml(p.id)}">
+                  ${liked ? "❤️" : "🤍"} ${likedBy.length}
+                </button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      moreBtn.classList.toggle("hidden", !albumHasMore);
+    }
+
+    function findPhotoById(photoId, source) {
+      if (source === "mine") {
+        const hit = myPhotos.find((p) => p.id === photoId);
+        if (hit) return hit;
+      }
+      return albumPhotos.find((p) => p.id === photoId) || myPhotos.find((p) => p.id === photoId) || null;
+    }
+
+    function openPhotoModal(photoId, source = "album") {
+      const p = findPhotoById(photoId, source);
+      if (!p) return;
+      modalPhotoId = p.id;
+      const tag = p.category === "photozone" ? "포토존" : "슬로건";
+      const likedBy = Array.isArray(p.likedBy) ? p.likedBy : [];
+      const liked = currentUser && likedBy.includes(currentUser.id);
+
+      $("modalPhotoTitle").textContent = `${p.name} · ${tag}`;
+      $("modalPhotoImg").src = safeImageSrc(p.imageData);
+      $("modalPhotoCaption").textContent = p.caption ? p.caption : "";
+      $("modalPhotoCaption").classList.toggle("hidden", !p.caption);
+      $("modalPhotoTime").textContent = formatShortTime(p.createdAt);
+
+      const likeBtn = $("modalPhotoLikeBtn");
+      likeBtn.textContent = `${liked ? "❤️" : "🤍"} 좋아요 ${likedBy.length}`;
+      likeBtn.classList.toggle("liked", liked);
+
+      const canDel = isAdmin || (currentUser && p.participantId === currentUser.id);
+      $("modalPhotoDeleteBtn").classList.toggle("hidden", !canDel);
+      $("photoModal").classList.remove("hidden");
+    }
+
+    async function togglePhotoLike(photoId) {
+      if (!currentUser) return;
+      const p = findPhotoById(photoId, "album");
+      if (!p) return;
+
+      const likedBy = Array.isArray(p.likedBy) ? [...p.likedBy] : [];
+      const already = likedBy.includes(currentUser.id);
+      const nextArr = already
+        ? likedBy.filter((uid) => uid !== currentUser.id)
+        : [...likedBy, currentUser.id];
+
+      const myP = myPhotos.find((x) => x.id === photoId);
+      const albP = albumPhotos.find((x) => x.id === photoId);
+      if (myP) myP.likedBy = nextArr;
+      if (albP) albP.likedBy = nextArr;
+      renderAlbum();
+
+      if (modalPhotoId === photoId) {
+        const likeBtn = $("modalPhotoLikeBtn");
+        likeBtn.textContent = `${!already ? "❤️" : "🤍"} 좋아요 ${nextArr.length}`;
+        likeBtn.classList.toggle("liked", !already);
+      }
+
+      try {
+        await updateDoc(doc(db, COL.photos, photoId), {
+          likedBy: already ? arrayRemove(currentUser.id) : arrayUnion(currentUser.id)
+        });
+      } catch (err) {
+        console.error(err);
+        if (myP) myP.likedBy = likedBy;
+        if (albP) albP.likedBy = likedBy;
+        renderAlbum();
+        showToast("좋아요 처리 중 오류가 발생했습니다.", true);
+      }
+    }
+
+    // 나눔 피드
+    function renderFeed() {
+      const listEl = $("feedList");
+      const emptyEl = $("feedEmpty");
+      if (!listEl) return;
+
+      const q = feedSearch.trim().toLowerCase();
+      const items = [];
+
+      allParticipants.forEach((p) => {
+        const timeMs = toMillis(p.updatedAt) || toMillis(p.createdAt);
+        if ((feedFilter === "all" || feedFilter === "motto") && p.mission2Done && (p.mottoVerse || p.mottoContent)) {
+          const hay = `${p.name} ${p.mottoVerse || ""} ${p.mottoContent || ""}`.toLowerCase();
+          if (!q || hay.includes(q)) items.push({ type: "motto", p, timeMs });
+        }
+        if ((feedFilter === "all" || feedFilter === "prayer") && p.mission3Done && (p.prayer1 || p.prayer2 || p.prayer3)) {
+          const hay = `${p.name} ${p.prayer1 || ""} ${p.prayer2 || ""} ${p.prayer3 || ""}`.toLowerCase();
+          if (!q || hay.includes(q)) items.push({ type: "prayer", p, timeMs });
+        }
+      });
+
+      items.sort((a, b) => b.timeMs - a.timeMs);
+
+      if (!items.length) {
+        listEl.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+      emptyEl.classList.add("hidden");
+
+      listEl.innerHTML = items.map(({ type, p }) => {
+        const isMotto = type === "motto";
+        const key = `${p.id}::${type}`;
+        const likedField = isMotto ? "mottoLikedBy" : "prayerLikedBy";
+        const likedBy = Array.isArray(p[likedField]) ? p[likedField] : [];
+        const liked = currentUser && likedBy.includes(currentUser.id);
+        const commentCount = Math.max(0, Number(isMotto ? p.mottoCommentCount : p.prayerCommentCount) || 0);
+        const isOpen = openCommentKeys.has(key);
+        const avatarChar = (p.name || "?").slice(0, 1);
+
+        const bodyHtml = isMotto
+          ? `
+            <div class="motto-verse-ref">📖 ${escapeHtml(p.mottoVerse)}</div>
+            <div class="motto-body">${escapeHtml(p.mottoContent)}</div>`
+          : `
+            <ol class="prayer-list">
+              <li><span class="prayer-num">1</span><span>${escapeHtml(p.prayer1)}</span></li>
+              <li><span class="prayer-num">2</span><span>${escapeHtml(p.prayer2)}</span></li>
+              <li><span class="prayer-num">3</span><span>${escapeHtml(p.prayer3)}</span></li>
+            </ol>`;
+
+        let commentsHtml = "";
+        if (isOpen) {
+          const loading = commentLoading.has(key);
+          const list = (commentCache.get(p.id) || { motto: [], prayer: [] })[type] || [];
+          const draft = commentDrafts.get(key) || "";
+          const listMarkup = loading
+            ? `<div style="font-size:12.5px; color:var(--text-muted); padding:6px 0;">댓글 불러오는 중...</div>`
+            : list.length
+              ? list.map((c) => {
+                  const canDel = isAdmin || (currentUser && c.authorId === currentUser.id);
+                  return `
+                    <div class="comment-item">
+                      <div class="comment-top">
+                        <div>
+                          <span class="comment-author">${escapeHtml(c.authorName)}</span>
+                          <span class="comment-time">${formatShortTime(c.createdAt)}</span>
+                        </div>
+                        ${canDel ? `<button type="button" class="comment-del" data-del-comment="${escapeHtml(c.id)}" data-target-pid="${escapeHtml(p.id)}" data-target-type="${type}">삭제</button>` : ""}
+                      </div>
+                      <div class="comment-text">${escapeHtml(c.content)}</div>
+                    </div>`;
+                }).join("")
+              : `<div style="font-size:12.5px; color:var(--text-muted); padding:4px 0;">첫 번째 응원 댓글을 남겨주세요!</div>`;
+
+          commentsHtml = `
+            <div class="comments-box">
+              ${listMarkup}
+              <form class="comment-form" data-comment-form="1" data-target-pid="${escapeHtml(p.id)}" data-target-type="${type}">
+                <input
+                  type="text"
+                  class="comment-input"
+                  maxlength="${APP_CONFIG.MAX_COMMENT_LENGTH}"
+                  placeholder="응원이나 기도의 댓글 남기기..."
+                  value="${escapeHtml(draft)}"
+                  data-draft-key="${escapeHtml(key)}"
+                />
+                <button type="submit" class="comment-submit">등록</button>
+              </form>
+            </div>`;
+        }
+
+        return `
+          <article class="feed-card ${isMotto ? "motto-card" : "prayer-card"}">
+            <div class="feed-header">
+              <div class="feed-author-wrap">
+                <span class="author-avatar">${escapeHtml(avatarChar)}</span>
+                <div>
+                  <div class="feed-author">${escapeHtml(p.name)}</div>
+                  <div class="feed-time">${formatShortTime(p.updatedAt || p.createdAt)}</div>
+                </div>
+              </div>
+              <span class="feed-type-pill ${isMotto ? "" : "prayer"}">${isMotto ? "푯대말씀" : "기도제목"}</span>
+            </div>
+            ${bodyHtml}
+            <div class="feed-actions">
+              <button type="button" class="react-btn ${liked ? "liked" : ""}" data-like-feed="1" data-target-pid="${escapeHtml(p.id)}" data-target-type="${type}">
+                ${liked ? "❤️" : "🤍"} 좋아요 ${likedBy.length}
+              </button>
+              <button type="button" class="react-btn ${isOpen ? "active" : ""}" data-toggle-comments="1" data-target-pid="${escapeHtml(p.id)}" data-target-type="${type}">
+                💬 댓글 ${commentCount}
+              </button>
+            </div>
+            ${commentsHtml}
+          </article>`;
+      }).join("");
+    }
+
+    async function toggleFeedLike(targetPid, type) {
+      if (!currentUser) return;
+      const p = allParticipants.find((x) => x.id === targetPid);
+      if (!p) return;
+      const field = type === "motto" ? "mottoLikedBy" : "prayerLikedBy";
+      const likedBy = Array.isArray(p[field]) ? p[field] : [];
+      const already = likedBy.includes(currentUser.id);
+
+      try {
+        await updateDoc(doc(db, COL.participants, targetPid), {
+          [field]: already ? arrayRemove(currentUser.id) : arrayUnion(currentUser.id)
+        });
+      } catch (err) {
+        console.error(err);
+        showToast("좋아요 처리 중 오류가 발생했습니다.", true);
+      }
+    }
+
+    async function fetchCommentsForParticipant(targetPid) {
+      const snap = await getDocs(
+        query(collection(db, COL.comments), where("targetParticipantId", "==", targetPid))
+      );
+      const motto = [];
+      const prayer = [];
+      snap.docs.forEach((d) => {
+        const item = { id: d.id, ...d.data() };
+        if (item.targetType === "motto") motto.push(item);
+        else if (item.targetType === "prayer") prayer.push(item);
+      });
+      const sortAsc = (a, b) => (toMillis(a.createdAt) || Date.now()) - (toMillis(b.createdAt) || Date.now());
+      motto.sort(sortAsc);
+      prayer.sort(sortAsc);
+      commentCache.set(targetPid, { motto, prayer });
+    }
+
+    async function toggleCommentDrawer(targetPid, type) {
+      const key = `${targetPid}::${type}`;
+      if (openCommentKeys.has(key)) {
+        openCommentKeys.delete(key);
+        renderFeed();
+        return;
+      }
+      openCommentKeys.add(key);
+      commentLoading.add(key);
+      renderFeed();
+      try {
+        await fetchCommentsForParticipant(targetPid);
+      } catch (err) {
+        console.error(err);
+        showToast("댓글을 불러오지 못했습니다.", true);
+      } finally {
+        commentLoading.delete(key);
+        renderFeed();
+      }
+    }
+
+    async function submitComment(form) {
+      if (!currentUser) return;
+      const targetPid = form.dataset.targetPid;
+      const type = form.dataset.targetType;
+      const key = `${targetPid}::${type}`;
+      const input = form.querySelector(".comment-input");
+      const content = input.value.trim();
+
+      if (!content) return showToast("댓글 내용을 입력해 주세요.", true);
+      if (content.length > APP_CONFIG.MAX_COMMENT_LENGTH) {
+        return showToast(`댓글은 ${APP_CONFIG.MAX_COMMENT_LENGTH}자 이하로 작성해 주세요.`, true);
+      }
+
+      const btn = form.querySelector(".comment-submit");
+      btn.disabled = true;
+
+      try {
+        await addDoc(collection(db, COL.comments), {
+          targetParticipantId: targetPid,
+          targetType: type,
+          authorId: currentUser.id,
+          authorName: currentUser.name,
+          content,
+          createdAt: serverTimestamp()
+        });
+
+        const countField = type === "motto" ? "mottoCommentCount" : "prayerCommentCount";
+        await updateDoc(doc(db, COL.participants, targetPid), {
+          [countField]: increment(1)
+        });
+
+        commentDrafts.delete(key);
+        await fetchCommentsForParticipant(targetPid);
+        renderFeed();
+        showToast("댓글이 등록되었습니다.");
+      } catch (err) {
+        console.error(err);
+        showToast("댓글 등록에 실패했습니다.", true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteComment(commentId, targetPid, type) {
+      if (!confirm("이 댓글을 삭제하시겠습니까?")) return;
+      try {
+        await deleteDoc(doc(db, COL.comments, commentId));
+        const countField = type === "motto" ? "mottoCommentCount" : "prayerCommentCount";
+        const pRef = doc(db, COL.participants, targetPid);
+        const pSnap = await getDoc(pRef);
+        if (pSnap.exists()) {
+          const cur = Number(pSnap.data()[countField]) || 0;
+          await updateDoc(pRef, { [countField]: Math.max(0, cur - 1) });
+        }
+
+        if (commentCache.has(targetPid)) {
+          await fetchCommentsForParticipant(targetPid);
+        }
+        adminAllComments = adminAllComments.filter((c) => c.id !== commentId);
+        renderFeed();
+        if (!$("adminPanelModal").classList.contains("hidden") && adminActiveTab === "comments") {
+          renderAdminComments();
+        }
+        showToast("댓글을 삭제했습니다.");
+      } catch (err) {
+        console.error(err);
+        showToast("댓글 삭제에 실패했습니다.", true);
+      }
+    }
+
+    // 실시간 달성 집계표
+    function renderLeaderboard() {
+      const listEl = $("leaderboardList");
+      const completed = getCompletedSorted();
+      const cap = APP_CONFIG.AWARD_LIMIT;
+
+      const makeRow = (p, rank) => {
+        const isMe = currentUser && p.id === currentUser.id;
+        let cls = "";
+        let badgeCls = "";
+        let badgeTxt = `${rank}위`;
+        if (rank === 1) { cls = "top1"; badgeCls = "r1"; badgeTxt = "🥇"; }
+        else if (rank === 2) { cls = "top2"; badgeCls = "r2"; badgeTxt = "🥈"; }
+        else if (rank === 3) { cls = "top3"; badgeCls = "r3"; badgeTxt = "🥉"; }
+        else if (rank <= cap) { cls = "top10"; badgeCls = "rt"; badgeTxt = `${rank}`; }
+
+        return `
+          <div class="rank-row ${cls} ${isMe ? "is-me" : ""}">
+            <div class="rank-left">
+              <span class="rank-badge ${badgeCls}">${badgeTxt}</span>
+              <div>
+                <div class="rank-name">${escapeHtml(p.name)}${isMe ? " (나)" : ""}</div>
+                <div class="rank-sub">${rank <= cap ? "시상 대상" : "완주 달성"}</div>
+              </div>
+            </div>
+            <div class="rank-right">
+              <div class="rank-time">${formatTimeHMS(p.completedAt)}</div>
+              <div class="mini-checks">사진✓ 말씀✓ 기도✓</div>
+            </div>
+          </div>`;
+      };
+
+      let html = "";
+      const topList = completed.slice(0, cap);
+      topList.forEach((p, idx) => { html += makeRow(p, idx + 1); });
+
+      if (completed.length < cap) {
+        html += `<div class="section-divider">선착순 시상권 (남은 자리 ${cap - completed.length}명)</div>`;
+        for (let r = completed.length + 1; r <= cap; r++) {
+          html += `
+            <div class="rank-row open-slot">
+              <div class="rank-left">
+                <span class="rank-badge" style="color:var(--text-muted);">${r}</span>
+                <div style="font-size:13.5px; font-weight:600;">${r}위 [도전 가능!]</div>
+              </div>
+              <div style="font-size:12px;">대기중</div>
+            </div>`;
+        }
+      }
+
+      if (completed.length > cap) {
+        html += `<div class="section-divider">${cap + 1}위 이후 (일반 완료)</div>`;
+        completed.slice(cap).forEach((p, idx) => { html += makeRow(p, cap + idx + 1); });
+      }
+
+      listEl.innerHTML = html;
+
+      const inProg = allParticipants
+        .filter((p) => !p.allCompleted)
+        .sort((a, b) => {
+          const ca = [a.mission1Done, a.mission2Done, a.mission3Done].filter(Boolean).length;
+          const cb = [b.mission1Done, b.mission2Done, b.mission3Done].filter(Boolean).length;
+          if (cb !== ca) return cb - ca;
+          return (a.name || "").localeCompare(b.name || "", "ko");
+        });
+
+      $("toggleInProgressBtn").textContent = `${showInProgress ? "접기" : "진행 중인 참가자 현황 보기"} (${inProg.length}명)`;
+      const ipWrap = $("inProgressList");
+      ipWrap.classList.toggle("hidden", !showInProgress);
+      if (showInProgress) {
+        ipWrap.innerHTML = inProg.length
+          ? inProg.map((p) => {
+              const cnt = [p.mission1Done, p.mission2Done, p.mission3Done].filter(Boolean).length;
+              return `
+                <div class="rank-row">
+                  <div class="rank-left">
+                    <span class="rank-badge">${cnt}/3</span>
+                    <div class="rank-name">${escapeHtml(p.name)}</div>
+                  </div>
+                  <div style="font-size:11.5px; color:var(--text-sub); font-weight:600;">
+                    사진${p.mission1Done ? "✓" : "·"} 말씀${p.mission2Done ? "✓" : "·"} 기도${p.mission3Done ? "✓" : "·"}
+                  </div>
+                </div>`;
+            }).join("")
+          : `<div class="empty-state" style="padding:16px;">진행 중인 참가자가 없습니다.</div>`;
+      }
+    }
+
+    // 관리자 기능
+    function openAdminAuth() {
+      if (isAdmin) return openAdminPanel();
+      $("adminPwInput").value = "";
+      $("adminAuthModal").classList.remove("hidden");
+    }
+
+    function openAdminPanel() {
+      $("adminPanelModal").classList.remove("hidden");
+      switchAdminTab(adminActiveTab);
+    }
+
+    async function switchAdminTab(tab) {
+      adminActiveTab = tab;
+      document.querySelectorAll("#adminTabRow .chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.adminTab === tab);
+      });
+      $("adminUsersView").classList.toggle("hidden", tab !== "users");
+      $("adminPhotosView").classList.toggle("hidden", tab !== "photos");
+      $("adminCommentsView").classList.toggle("hidden", tab !== "comments");
+
+      if (tab === "users") renderAdminUsers();
+      if (tab === "photos") await loadAdminPhotos();
+      if (tab === "comments") await loadAdminComments();
+    }
+
+    function renderAdminUsers() {
+      const q = adminUserSearch.trim().toLowerCase();
+      const list = allParticipants
+        .filter((p) => {
+          if (adminUserFilter === "done") return p.allCompleted && !p.excluded;
+          if (adminUserFilter === "ing") return !p.allCompleted;
+          if (adminUserFilter === "excluded") return Boolean(p.excluded);
+          return true;
+        })
+        .filter((p) => !q || (p.name || "").toLowerCase().includes(q))
+        .sort((a, b) => {
+          if (a.allCompleted && b.allCompleted) return toMillis(a.completedAt) - toMillis(b.completedAt);
+          if (a.allCompleted) return -1;
+          if (b.allCompleted) return 1;
+          return (a.name || "").localeCompare(b.name || "", "ko");
+        });
+
+      const el = $("adminUsersList");
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-state">조건에 맞는 참가자가 없습니다.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map((p) => {
+        const flagNote = p.hadDeletedPhotoAfterComplete ? ` <span style="color:var(--danger);">(완료후 사진삭제 이력)</span>` : "";
+        return `
+          <div class="admin-item">
+            <div class="admin-item-top">
+              <strong>${escapeHtml(p.name)}${p.excluded ? " [순위제외]" : ""}</strong>
+              <span class="status-badge ${p.allCompleted ? (p.excluded ? "pending" : "done") : "pending"}">
+                ${p.allCompleted ? (p.excluded ? "제외됨" : "완료") : "진행중"}
+              </span>
+            </div>
+            <div style="color:var(--text-sub); font-size:12px; line-height:1.5;">
+              사진: ${p.photoCount || 0}장(${p.mission1Done ? "O" : "X"}) · 말씀(${p.mission2Done ? "O" : "X"}) · 기도(${p.mission3Done ? "O" : "X"})${flagNote}<br />
+              달성 시각: ${p.completedAt ? formatCsvTime(p.completedAt) : "-"}
+            </div>
+            <div class="admin-btn-row">
+              <button type="button" class="btn-xs warn" data-admin-toggle-exclude="${escapeHtml(p.id)}">
+                ${p.excluded ? "순위 복원" : "순위 제외"}
+              </button>
+              ${p.mission2Done ? `<button type="button" class="btn-xs" data-admin-reset-motto="${escapeHtml(p.id)}">말씀 초기화</button>` : ""}
+              ${p.mission3Done ? `<button type="button" class="btn-xs" data-admin-reset-prayer="${escapeHtml(p.id)}">기도 초기화</button>` : ""}
+              <button type="button" class="btn-xs danger" data-admin-del-user="${escapeHtml(p.id)}" data-admin-del-name="${escapeHtml(p.name)}">참가자 삭제</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function loadAdminPhotos() {
+      const el = $("adminPhotosList");
+      el.innerHTML = `<div class="empty-state">사진 목록 불러오는 중...</div>`;
+      try {
+        const snap = await getDocs(query(collection(db, COL.photos), orderBy("createdAt", "desc"), limit(150)));
+        adminAllPhotos = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAdminPhotos();
+      } catch (err) {
+        console.error(err);
+        el.innerHTML = `<div class="empty-state">불러오기 실패</div>`;
+      }
+    }
+
+    function renderAdminPhotos() {
+      const el = $("adminPhotosList");
+      if (!adminAllPhotos.length) {
+        el.innerHTML = `<div class="empty-state">업로드된 사진이 없습니다.</div>`;
+        return;
+      }
+      el.innerHTML = adminAllPhotos.map((p) => `
+        <div class="admin-item" style="display:flex; gap:10px; align-items:center;">
+          <img src="${safeImageSrc(p.imageData)}" alt="사진" style="width:64px; height:64px; object-fit:cover; border-radius:8px; flex-shrink:0;" />
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:800;">${escapeHtml(p.name)} · ${p.category === "photozone" ? "포토존" : "슬로건"}</div>
+            <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">${escapeHtml(p.caption || "소감 없음")}</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${formatShortTime(p.createdAt)} · ❤️ ${(p.likedBy || []).length}</div>
+          </div>
+          <button type="button" class="btn-xs danger" data-admin-del-photo="${escapeHtml(p.id)}" data-admin-photo-owner="${escapeHtml(p.participantId)}">삭제</button>
+        </div>`).join("");
+    }
+
+    async function loadAdminComments() {
+      const el = $("adminCommentsList");
+      el.innerHTML = `<div class="empty-state">댓글 불러오는 중...</div>`;
+      try {
+        const snap = await getDocs(query(collection(db, COL.comments), orderBy("createdAt", "desc"), limit(200)));
+        adminAllComments = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAdminComments();
+      } catch (err) {
+        console.error(err);
+        el.innerHTML = `<div class="empty-state">불러오기 실패</div>`;
+      }
+    }
+
+    function renderAdminComments() {
+      const el = $("adminCommentsList");
+      if (!adminAllComments.length) {
+        el.innerHTML = `<div class="empty-state">등록된 댓글이 없습니다.</div>`;
+        return;
+      }
+      el.innerHTML = adminAllComments.map((c) => {
+        const target = allParticipants.find((p) => p.id === c.targetParticipantId);
+        const targetLabel = `${target ? target.name : "알수없음"}의 ${c.targetType === "motto" ? "푯대말씀" : "기도제목"}`;
+        return `
+          <div class="admin-item">
+            <div class="admin-item-top">
+              <strong>${escapeHtml(c.authorName)} <span style="font-weight:500; font-size:11.5px; color:var(--text-sub);">→ ${escapeHtml(targetLabel)}</span></strong>
+              <button type="button" class="btn-xs danger" data-del-comment="${escapeHtml(c.id)}" data-target-pid="${escapeHtml(c.targetParticipantId)}" data-target-type="${escapeHtml(c.targetType)}">삭제</button>
+            </div>
+            <div style="font-size:13px; line-height:1.45; word-break:break-word;">${escapeHtml(c.content)}</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">${formatShortTime(c.createdAt)}</div>
+          </div>`;
+      }).join("");
+    }
+
+    async function adminDeleteParticipant(pid, pname) {
+      if (!confirm(`"${pname}" 참가자와 해당 참가자의 모든 사진·댓글을 삭제하시겠습니까?`)) return;
+      try {
+        const photoSnap = await getDocs(query(collection(db, COL.photos), where("participantId", "==", pid)));
+        for (const d of photoSnap.docs) await deleteDoc(d.ref);
+
+        const cTargetSnap = await getDocs(query(collection(db, COL.comments), where("targetParticipantId", "==", pid)));
+        for (const d of cTargetSnap.docs) await deleteDoc(d.ref);
+
+        const cAuthSnap = await getDocs(query(collection(db, COL.comments), where("authorId", "==", pid)));
+        for (const d of cAuthSnap.docs) {
+          const cd = d.data();
+          await deleteDoc(d.ref);
+          if (cd.targetParticipantId !== pid) {
+            const tr = doc(db, COL.participants, cd.targetParticipantId);
+            const ts = await getDoc(tr);
+            if (ts.exists()) {
+              const field = cd.targetType === "motto" ? "mottoCommentCount" : "prayerCommentCount";
+              const cur = Number(ts.data()[field]) || 0;
+              await updateDoc(tr, { [field]: Math.max(0, cur - 1) });
+            }
+          }
+        }
+
+        await deleteDoc(doc(db, COL.participants, pid));
+        showToast(`${pname} 참가자를 삭제했습니다.`);
+      } catch (err) {
+        console.error(err);
+        showToast("참가자 삭제 중 오류가 발생했습니다.", true);
+      }
+    }
+
+    function exportCsv() {
+      const completedOrder = getCompletedSorted();
+      const rankMap = new Map();
+      completedOrder.forEach((p, idx) => rankMap.set(p.id, idx + 1));
+
+      const csvCell = (val) => {
+        let s = String(val ?? "");
+        if (/^[=+\-@]/.test(s)) s = "'" + s;
+        return `"${s.replace(/"/g, '""')}"`;
+      };
+
+      const headers = [
+        "순위", "시상여부", "이름", "달성일시", "사진수", "미션1완료",
+        "푯대말씀구절", "푯대말씀내용", "말씀좋아요", "말씀댓글수",
+        "기도제목1", "기도제목2", "기도제목3", "기도좋아요", "기도댓글수",
+        "순위제외여부", "완료후사진삭제이력", "최근수정일시"
+      ];
+
+      const sorted = [...allParticipants].sort((a, b) => {
+        const ra = rankMap.get(a.id) || 99999;
+        const rb = rankMap.get(b.id) || 99999;
+        if (ra !== rb) return ra - rb;
+        return (a.name || "").localeCompare(b.name || "", "ko");
+      });
+
+      const rows = sorted.map((p) => {
+        const r = rankMap.get(p.id) || "";
+        const awarded = r && r <= APP_CONFIG.AWARD_LIMIT ? "시상대상" : "";
+        return [
+          r,
+          awarded,
+          p.name || "",
+          formatCsvTime(p.completedAt),
+          p.photoCount || 0,
+          p.mission1Done ? "O" : "X",
+          p.mottoVerse || "",
+          p.mottoContent || "",
+          Array.isArray(p.mottoLikedBy) ? p.mottoLikedBy.length : 0,
+          Math.max(0, Number(p.mottoCommentCount) || 0),
+          p.prayer1 || "",
+          p.prayer2 || "",
+          p.prayer3 || "",
+          Array.isArray(p.prayerLikedBy) ? p.prayerLikedBy.length : 0,
+          Math.max(0, Number(p.prayerCommentCount) || 0),
+          p.excluded ? "제외" : "",
+          p.hadDeletedPhotoAfterComplete ? "있음" : "",
+          formatCsvTime(p.updatedAt)
+        ].map(csvCell).join(",");
+      });
+
+      const csvContent = "\uFEFF" + [headers.map(csvCell).join(","), ...rows].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const now = new Date();
+      a.href = url;
+      a.download = `2027_동계수련회_미션집계_${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV 파일 다운로드를 시작했습니다.");
+    }
+
+    // 이벤트 바인딩
+    function bindEvents() {
+      $("loginForm").addEventListener("submit", handleLogin);
+      $("logoutBtn").addEventListener("click", () => {
+        if (confirm("다른 계정으로 전환(로그아웃)하시겠습니까?")) clearSession();
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll("#photoCategoryPicker .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedPhotoCat = btn.dataset.photoCat;
+          document.querySelectorAll("#photoCategoryPicker .chip").forEach((c) => c.classList.toggle("active", c === btn));
+        });
+      });
+
+      $("openCameraBtn").addEventListener("click", () => $("cameraInput").click());
+      $("openGalleryBtn").addEventListener("click", () => $("galleryInput").click());
+      $("cameraInput").addEventListener("change", (e) => handleFileSelected(e.target.files[0]));
+      $("galleryInput").addEventListener("change", (e) => handleFileSelected(e.target.files[0]));
+      $("cancelPreviewBtn").addEventListener("click", cancelPhotoPreview);
+      $("uploadPhotoBtn").addEventListener("click", uploadPhoto);
+
+      ["mottoContentInput", "prayer1Input", "prayer2Input", "prayer3Input"].forEach((id) => {
+        $(id).addEventListener("input", updateCharCounters);
+      });
+
+      $("saveMottoBtn").addEventListener("click", saveMotto);
+      $("savePrayerBtn").addEventListener("click", savePrayers);
+
+      $("myPhotosGrid").addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-del-my-photo]");
+        if (delBtn) return deletePhotoById(delBtn.dataset.delMyPhoto, currentUser.id);
+        const img = e.target.closest("[data-open-photo]");
+        if (img) openPhotoModal(img.dataset.openPhoto, "mine");
+      });
+
+      document.querySelectorAll("#albumFilterRow .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          albumFilter = btn.dataset.albumFilter;
+          document.querySelectorAll("#albumFilterRow .chip").forEach((c) => c.classList.toggle("active", c === btn));
+          renderAlbum();
+        });
+      });
+      $("refreshAlbumBtn").addEventListener("click", () => loadAlbumPhotos(true));
+      $("loadMoreAlbumBtn").addEventListener("click", () => loadAlbumPhotos(false));
+      $("albumGrid").addEventListener("click", (e) => {
+        const heart = e.target.closest("[data-like-photo]");
+        if (heart) {
+          e.stopPropagation();
+          return togglePhotoLike(heart.dataset.likePhoto);
+        }
+        const card = e.target.closest("[data-open-photo]");
+        if (card) openPhotoModal(card.dataset.openPhoto, "album");
+      });
+
+      $("closePhotoModalBtn").addEventListener("click", () => $("photoModal").classList.add("hidden"));
+      $("photoModal").addEventListener("click", (e) => {
+        if (e.target === $("photoModal")) $("photoModal").classList.add("hidden");
+      });
+      $("modalPhotoLikeBtn").addEventListener("click", () => {
+        if (modalPhotoId) togglePhotoLike(modalPhotoId);
+      });
+      $("modalPhotoDeleteBtn").addEventListener("click", () => {
+        if (!modalPhotoId) return;
+        const p = findPhotoById(modalPhotoId, "album");
+        if (p) deletePhotoById(p.id, p.participantId);
+      });
+
+      $("closeCelebBtn").addEventListener("click", () => {
+        $("celebModal").classList.add("hidden");
+        switchTab("rank");
+      });
+
+      document.querySelectorAll("#feedFilterRow .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          feedFilter = btn.dataset.feedFilter;
+          document.querySelectorAll("#feedFilterRow .chip").forEach((c) => c.classList.toggle("active", c === btn));
+          renderFeed();
+        });
+      });
+      $("feedSearchInput").addEventListener("input", (e) => {
+        feedSearch = e.target.value;
+        renderFeed();
+      });
+
+      $("feedList").addEventListener("input", (e) => {
+        const key = e.target.dataset && e.target.dataset.draftKey;
+        if (key) commentDrafts.set(key, e.target.value);
+      });
+
+      $("feedList").addEventListener("click", (e) => {
+        const likeBtn = e.target.closest("[data-like-feed]");
+        if (likeBtn) return toggleFeedLike(likeBtn.dataset.targetPid, likeBtn.dataset.targetType);
+        const togBtn = e.target.closest("[data-toggle-comments]");
+        if (togBtn) return toggleCommentDrawer(togBtn.dataset.targetPid, togBtn.dataset.targetType);
+        const delBtn = e.target.closest("[data-del-comment]");
+        if (delBtn) return deleteComment(delBtn.dataset.delComment, delBtn.dataset.targetPid, delBtn.dataset.targetType);
+      });
+
+      $("feedList").addEventListener("submit", (e) => {
+        const form = e.target.closest("[data-comment-form]");
+        if (form) {
+          e.preventDefault();
+          submitComment(form);
+        }
+      });
+
+      $("toggleInProgressBtn").addEventListener("click", () => {
+        showInProgress = !showInProgress;
+        renderLeaderboard();
+      });
+
+      document.querySelectorAll("[data-open-admin]").forEach((btn) => {
+        btn.addEventListener("click", openAdminAuth);
+      });
+      $("closeAdminAuthBtn").addEventListener("click", () => $("adminAuthModal").classList.add("hidden"));
+      $("adminAuthForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if ($("adminPwInput").value === APP_CONFIG.ADMIN_PASSWORD) {
+          isAdmin = true;
+          $("adminAuthModal").classList.add("hidden");
+          openAdminPanel();
+        } else {
+          showToast("비밀번호가 올바르지 않습니다.", true);
+        }
+      });
+      $("closeAdminPanelBtn").addEventListener("click", () => $("adminPanelModal").classList.add("hidden"));
+      $("exportCsvBtn").addEventListener("click", exportCsv);
+
+      document.querySelectorAll("#adminTabRow .chip").forEach((btn) => {
+        btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab));
+      });
+      document.querySelectorAll("#adminUserFilterRow .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          adminUserFilter = btn.dataset.auFilter;
+          document.querySelectorAll("#adminUserFilterRow .chip").forEach((c) => c.classList.toggle("active", c === btn));
+          renderAdminUsers();
+        });
+      });
+      $("adminUserSearch").addEventListener("input", (e) => {
+        adminUserSearch = e.target.value;
+        renderAdminUsers();
+      });
+
+      $("adminUsersList").addEventListener("click", async (e) => {
+        const excl = e.target.closest("[data-admin-toggle-exclude]");
+        if (excl) {
+          const pid = excl.dataset.adminToggleExclude;
+          const target = allParticipants.find((p) => p.id === pid);
+          if (!target) return;
+          await updateDoc(doc(db, COL.participants, pid), { excluded: !target.excluded });
+          showToast(!target.excluded ? "시상 순위에서 제외했습니다." : "시상 순위를 복원했습니다.");
+          return;
+        }
+        const rm = e.target.closest("[data-admin-reset-motto]");
+        if (rm && confirm("이 참가자의 푯대말씀을 초기화하시겠습니까?")) {
+          await updateDoc(doc(db, COL.participants, rm.dataset.adminResetMotto), {
+            mottoVerse: "", mottoContent: "", mission2Done: false, allCompleted: false, completedAt: null, updatedAt: serverTimestamp()
+          });
+          showToast("푯대말씀을 초기화했습니다.");
+          return;
+        }
+        const rp = e.target.closest("[data-admin-reset-prayer]");
+        if (rp && confirm("이 참가자의 기도제목을 초기화하시겠습니까?")) {
+          await updateDoc(doc(db, COL.participants, rp.dataset.adminResetPrayer), {
+            prayer1: "", prayer2: "", prayer3: "", mission3Done: false, allCompleted: false, completedAt: null, updatedAt: serverTimestamp()
+          });
+          showToast("기도제목을 초기화했습니다.");
+          return;
+        }
+        const du = e.target.closest("[data-admin-del-user]");
+        if (du) adminDeleteParticipant(du.dataset.adminDelUser, du.dataset.adminDelName);
+      });
+
+      $("adminPhotosList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-admin-del-photo]");
+        if (btn) deletePhotoById(btn.dataset.adminDelPhoto, btn.dataset.adminPhotoOwner);
+      });
+
+      $("adminCommentsList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-comment]");
+        if (btn) deleteComment(btn.dataset.delComment, btn.dataset.targetPid, btn.dataset.targetType);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
